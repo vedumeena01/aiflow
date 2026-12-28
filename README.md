@@ -1,107 +1,111 @@
-# ⚡ AutoFlow AI — Autonomous Multi-Agent Orchestration Studio
+<div align="center">
 
-[![React 18](https://img.shields.io/badge/React-18.3-61dafb.svg?style=flat-square&logo=react)](https://reactjs.org/)
-[![Vite](https://img.shields.io/badge/Vite-6.0-646CFF.svg?style=flat-square&logo=vite)](https://vitejs.dev/)
-[![LangGraph Compatible](https://img.shields.io/badge/LangGraph-Compatible-blue.svg?style=flat-square)](https://github.com/langchain-ai/langgraph)
-[![Claude 3.5 Sonnet](https://img.shields.io/badge/Claude%203.5-Sonnet-D97706.svg?style=flat-square)](https://www.anthropic.com/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](https://opensource.org/licenses/MIT)
+<a href="#run-it"><picture><source media="(max-width: 640px)" srcset=".github/assets/banner-mobile.svg"><img src=".github/assets/banner.svg" width="100%" alt="AutoFlow AI: draw a multi-agent workflow, run it, then export it as LangGraph code"></picture></a>
 
-> **AutoFlow AI** is a visual studio for designing, testing, and deploying autonomous multi-agent pipelines with direct LLM inference, AMQP message queues, self-correcting feedback loops, and 1-click production code export to LangGraph and TypeScript.
+<a href="#run-it"><img src=".github/assets/btn-run.svg" width="160" alt="Run it"></a>
+<a href="#features"><img src=".github/assets/btn-features.svg" width="160" alt="Features"></a>
+<a href="#shortcuts"><img src=".github/assets/btn-shortcuts.svg" width="160" alt="Shortcuts"></a>
 
----
+A visual editor for AI workflows. Connect triggers, agents, logic and actions on a canvas, watch the data move through them, and take the result away as real code.
 
-## 🚀 Key Architectural Highlights
+<img src="https://img.shields.io/badge/React%2018-161F2D?style=flat-square&logo=react&logoColor=DCE9F7" height="24" alt="React 18"> <img src="https://img.shields.io/badge/Vite%206-161F2D?style=flat-square&logo=vite&logoColor=DCE9F7" height="24" alt="Vite 6"> <img src="https://img.shields.io/badge/LangGraph%20export-161F2D?style=flat-square&logo=langgraph&logoColor=DCE9F7" height="24" alt="LangGraph export"> <img src="https://img.shields.io/badge/JavaScript-161F2D?style=flat-square&logo=javascript&logoColor=DCE9F7" height="24" alt="JavaScript">
 
-- **Visual Infinite Canvas**: Smooth pan and zoom (25%–180%), cubic Bezier connections with real-time particle effects, port-based topological wiring, and cycle loop detection.
-- **Multi-Provider Live AI Inference**: Direct client-side inference using **Anthropic Claude 3.5 Sonnet**, **Google Gemini 1.5 Pro / Flash**, **Groq Llama 3.3 70B**, and **OpenAI**.
-- **Ralph Autonomous Self-Correction Loop**: Iterative evaluation node that gates output based on configurable threshold criteria and maximum retry limits.
-- **Enterprise AMQP Messaging**: Distributed `rabbitmq_trigger` consumer and `rabbitmq_publish` dispatcher nodes.
-- **Action Safety Verification**: Pre-execution security filter that analyzes prompts and payloads for credential leakage, destructive operations, or malicious behavior.
-- **1-Click Code Exporter (`</> Export Code`)**: Compiles any visual canvas pipeline directly into production **Python LangGraph (`StateGraph`)** or typed **TypeScript (Node.js)** code.
-- **Live Pipeline Chat Playground**: Interactive slide-out drawer allowing natural language prompting of the active visual graph with node-by-node reasoning traces and latency/token telemetry.
-- **Deterministic DAG Validation**: Kahn's topological sort algorithm blocks execution if circular loops are detected and highlights offending nodes in crimson.
-- **Undo / Redo Command History**: Granular state tracking (`Ctrl+Z` / `Ctrl+Y`) across canvas manipulations.
+</div>
 
----
+<div align="center">
 
-## 🛠️ Architecture & Directory Structure
+<img src=".github/assets/demo.webp" width="880" alt="A workflow running in AutoFlow: a demo request is researched, an email is written, then saved to the CRM and sent">
 
-```
-aiflow/
-├── src/
-│   ├── components/
-│   │   ├── Canvas.jsx            # Infinite dot-grid viewport & Bezier wire engine
-│   │   ├── NodeCard.jsx          # Color-coded interactive node cards with I/O handles
-│   │   ├── NodeInspector.jsx     # Configuration drawer for parameters, prompts & thresholds
-│   │   ├── Header.jsx            # Action bar: Code Export, Chat Playground, Live/Sim toggle
-│   │   ├── Sidebar.jsx           # Node category palette with search and drag-and-drop
-│   │   ├── ExecutionConsole.jsx  # 3-state pinned log drawer with payload inspection
-│   │   ├── ChatPlayground.jsx    # Conversational drawer with reasoning traces & telemetry
-│   │   ├── CodeExportModal.jsx   # Modal with LangGraph Python & TypeScript code export
-│   │   └── ApiSettingsModal.jsx  # Credential manager for Gemini, Anthropic, Groq, OpenAI
-│   ├── services/
-│   │   └── aiService.js          # Direct client-side inference & safety verification engine
-│   ├── utils/
-│   │   ├── codeGenerator.js      # Python LangGraph & TypeScript code compilation engine
-│   │   └── graphValidation.js    # Kahn's DAG cycle detection & topological ordering
-│   ├── data/
-│   │   ├── nodeDefinitions.js    # Node catalog: Ralph Loop, GSD, RabbitMQ, LLMs, Actions
-│   │   └── templates.js          # Enterprise templates (e.g. Ralph Loop + RabbitMQ)
-│   ├── App.jsx                   # Central state machine & execution orchestrator
-│   ├── main.jsx                  # React DOM mount point
-│   └── index.css                 # Dark obsidian cyberpunk design system
-├── index.html
-├── package.json
-└── vite.config.js
-```
+</div>
 
----
+## How it works
 
-## ⚡ Quickstart & Local Development
+<div align="center">
 
-### Prerequisites
-- [Node.js](https://nodejs.org/) (v18.0 or higher)
-- `npm` or `yarn`
+<a href="#how-it-works"><picture><source media="(max-width: 640px)" srcset=".github/assets/flow-mobile.svg"><img src=".github/assets/flow.svg" width="100%" alt="Draw the workflow, check it for cycles and missing links, run it, debug it, then export it"></picture></a>
 
-### Installation
+</div>
+
+<div align="center">
+
+<img src=".github/assets/numbers-1.svg" width="410" alt="20 node types in four categories. 0 servers needed, because it runs in your browser.">
+
+</div>
+
+## Run it
+
+You need Node.js 18 or newer.
+
 ```bash
-# Clone the repository
 git clone https://github.com/vedumeena01/aiflow.git
 cd aiflow
-
-# Install dependencies
 npm install
-
-# Launch Vite development server
 npm run dev
 ```
 
-Visit `http://localhost:5173/` in your browser.
+Open http://localhost:5173. Workflows start in **simulation mode**, so you can run everything without an API key. For live answers, switch to live mode and add your own key for Google Gemini, OpenAI, Groq or another supported provider in the settings.
 
----
+> [!NOTE]
+> Live mode calls the provider directly from your browser. That is fine on your own machine, but don't host it publicly with a key inside.
 
-## 💻 Exported Code Compatibility
+## Features
 
-### Python (LangGraph)
-Pipelines exported from the studio directly utilize `langgraph.graph.StateGraph`:
-```python
-from typing import TypedDict, Annotated
-from langgraph.graph import StateGraph, END
-from langchain_anthropic import ChatAnthropic
+| Part | What you can do |
+| :-- | :-- |
+| **Canvas** | Drag nodes, wire them up, pan, zoom, use the minimap, undo and redo |
+| **Nodes** | 4 triggers, 7 agents, 5 logic nodes and 4 actions, including webhooks, RabbitMQ, RAG, routers and human approval |
+| **Checks** | Cycles are found with Kahn's algorithm before a run, and the nodes in the loop are marked red |
+| **Retry loop** | A loop node scores an answer and retries until it passes or runs out of tries |
+| **Debugging** | Set breakpoints, step node by node and inspect each payload |
+| **Chat** | Talk to the workflow and see which nodes answered |
+| **Export** | Python for LangGraph, TypeScript, or a folder with Docker files |
 
-class WorkflowState(TypedDict):
-    input: str
-    output: str
-    history: list
+Three templates are included to start from: a self-correcting agent loop, customer support triage and lead research.
 
-workflow = StateGraph(WorkflowState)
-# Nodes and conditional edges are automatically bound
+## Shortcuts
+
+| Keys | Action |
+| :-- | :-- |
+| <kbd>Ctrl</kbd> + <kbd>K</kbd> | Search nodes and commands |
+| <kbd>Ctrl</kbd> + <kbd>Z</kbd> / <kbd>Ctrl</kbd> + <kbd>Y</kbd> | Undo and redo |
+| <kbd>Ctrl</kbd> + <kbd>S</kbd> | Save |
+| <kbd>Ctrl</kbd> + scroll | Zoom |
+| <kbd>F10</kbd> | Debugger: next step |
+| <kbd>F5</kbd> | Debugger: run to the end |
+| <kbd>Esc</kbd> | Debugger: stop |
+
+On a Mac, use <kbd>⌘</kbd> instead of <kbd>Ctrl</kbd>.
+
+<details>
+<summary><b>Project layout</b></summary>
+<br>
+
+```
+src/
+├── App.jsx           state and workflow execution
+├── components/       canvas, node cards, inspector, console, chat, export
+├── services/         model calls, safety check, deploy files
+├── utils/            code generation, graph validation
+├── data/             node definitions and templates
+└── index.css         design system
 ```
 
-### TypeScript / Node.js
-Exported TypeScript pipelines include step-by-step state dictionaries, topological execution order, and error handling out-of-the-box.
+</details>
 
----
+## Tests
 
-## 📜 License
-MIT License © 2026 Ved Prakash Meena.
+```bash
+npm test
+```
+
+## License
+
+MIT License © 2026 Vedprakash Meena. See [LICENSE](LICENSE).
+
+<div align="center">
+
+<a href="https://github.com/vedumeena01"><img src=".github/assets/footer.svg" width="100%" alt="More projects by Vedprakash Meena"></a>
+
+Built by [Vedprakash Meena](https://github.com/vedumeena01) &nbsp;·&nbsp; [Portfolio](https://vedumeena01.github.io) &nbsp;·&nbsp; [LinkedIn](https://linkedin.com/in/vedprakash-meena-58a427309)
+
+</div>
